@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Confessly ⚘️</title>
+  <meta name="theme-color" content="#111827">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --muted: #334155;
+      --text: #e5e7eb;
+      --sub: #94a3b8;
+      --accent: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Arial;
+      background: linear-gradient(180deg, #0b1220, #0f172a 40%, #0b1220);
+      color: var(--text);
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 620px;
+    }
+
+    .card {
+      background: rgba(17, 24, 39, .85);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(148, 163, 184, .15);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      letter-spacing: .3px;
+      font-weight: 700;
+    }
+
+    p.sub {
+      margin: 0 0 18px;
+      color: var(--sub);
+      font-size: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, .3);
+      color: var(--sub);
+      font-size: 12px;
+      margin-bottom: 16px;
+    }
+
+    .row {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      border: 1px solid rgba(148, 163, 184, .2);
+      outline: none;
+      background: #0b1220;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .hl {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+      color: var(--sub);
+      font-size: 14px;
+    }
+
+    .hl input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 15px;
+      background: var(--accent);
+      color: #052e16;
+      flex: 1;
+      transition: .2s transform;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(148, 163, 184, .2);
+      flex: 0;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .ok {
+      color: #86efac;
+    }
+
+    .err {
+      color: var(--danger);
+    }
+
+    .muted {
+      color: var(--sub);
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      color: var(--sub);
+      font-size: 12px;
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .grid2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Tambahan untuk preview foto */
+    .preview {
+      margin-top: 10px;
+    }
+    .preview img {
+      width: 100%;
+      max-height: 200px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Confessly ⚘️</h1>
+      <p class="sub">Tempatmu untuk curhat atau confess dengan aman</p>
+
+      <!-- Badge Info -->
+      <div class="badge" title="Pesan dikirim lewat Telegram Bot API">
+        ⚠️ Tolong jangan mengirim pesan dengan berkata kasar
+      </div>
+
+      <!-- Form -->
+      <form id="confessForm" class="row" autocomplete="on">
+        <div class="grid2">
+          <div class="row">
+            <label for="toName">Nama dia</label>
+            <input id="toName" name="toName" placeholder="contoh: @namadia" required />
+          </div>
+          <div class="row">
+            <label for="fromName">Dari</label>
+            <input id="fromName" name="fromName" placeholder="Kosongkan jika kamu tidak ingin diketahui" />
+          </div>
+        </div>
+
+        <div class="row">
+          <label for="message">Isi Pesan</label>
+          <textarea id="message" name="message" placeholder="Tulis perasaanmu di sini" required></textarea>
+        </div>
+
+        <div class="grid2">
+          <div class="row">
+            <label for="relationship">Hubungan kamu</label>
+            <select id="relationship" name="relationship">
+              <option value="teman">Teman</option>
+              <option value="crush">Crush</option>
+              <option value="gebetan">Gebetan</option>
+              <option value="mantan">Mantan</option>
+              <option value="rahasia">Rahasia 😶</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="contact">Kontak kamu agar penerima bisa balas pesannya</label>
+            <input id="contact" name="contact" placeholder="Instagram / WhatsApp / Telegram" />
+          </div>
+        </div>
+
+        <!-- Tambahan: Upload Foto -->
+        <div class="row">
+          <label for="photo">Foto kamu</label>
+          <input type="file" id="photo" name="photo" accept="image/*">
+          <div class="preview" id="preview"></div>
+        </div>
+
+        <div class="hl">
+          <input type="checkbox" id="isAnon" name="isAnon" checked />
+          <label for="isAnon">Kirim sebagai anonim</label>
+        </div>
+
+        <div class="hl">
+          <input type="checkbox" id="allowReply" name="allowReply" />
+          <label for="allowReply">Izinkan penerima membalas</label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="sendBtn">Kirim Sekarang</button>
+          <button type="button" class="ghost" id="clearBtn" title="Kosongkan form">Reset</button>
+        </div>
+
+        <div id="status" class="status muted">Menunggu pesan...</div>
+      </form>
+
+      <div class="footer">Tempat curhat atau confess</div>
+    </div>
+  </div>
+
+  <script>
+    // ==============================
+    // KONFIGURASI
+    // ==============================
+    const TELEGRAM_BOT_TOKEN = "7836279802:AAEGUukc8TlKgzaMGkYUi1RHbvFU9Pqmaf0";
+    const TELEGRAM_CHAT_ID  = "7124442262";
+
+    // ==============================
+    // UTIL
+    // ==============================
+    const $ = (sel) => document.querySelector(sel);
+    const statusEl = $("#status");
+    const sendBtn  = $("#sendBtn");
+    const clearBtn = $("#clearBtn");
+    const form     = $("#confessForm");
+    const photoInput = $("#photo");
+    const previewEl  = $("#preview");
+
+    // Anti-spam (6 detik cooldown)
+    const COOLDOWN_MS = 6000;
+    let lastSentAt = 0;
+
+    // Format WIB
+    function nowWIB() {
+      const fmt = new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Jakarta",
+        dateStyle: "full",
+        timeStyle: "medium",
+      });
+      return fmt.format(new Date());
+    }
+
+    function escapeHtml(s = "") {
+      return s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    }
+
+    function buildMessage(data) {
+      const { toName, fromName, message, relationship, contact, isAnon, allowReply } = data;
+
+      const header = `<b>💌 Confess Baru!</b>\n<b>Untuk:</b> ${escapeHtml(toName)}\n<b>Hubungan:</b> ${escapeHtml(relationship)}\n<b>Waktu:</b> ${escapeHtml(nowWIB())} (WIB)`;
+      const body   = `\n\n<b>Pesan:</b>\n${escapeHtml(message)}`;
+      const from   = isAnon || !fromName?.trim()
+        ? `\n\n<b>Dari:</b> Anon 🕵️`
+        : `\n\n<b>Dari:</b> ${escapeHtml(fromName)}`;
+      const contactLine = allowReply && contact?.trim()
+        ? `\n<b>Kontak balasan:</b> ${escapeHtml(contact)}`
+        : ``;
+
+      const footer = `\n\n— dikirim via Confessly`;
+
+      return header + body + from + contactLine + footer;
+    }
+
+    async function sendToTelegram(text, photoFile) {
+      // Kirim teks dulu
+      const urlText = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+      const payload = {
+        chat_id: TELEGRAM_CHAT_ID,
+        text,
+        parse_mode: "HTML",
+        disable_web_page_preview: true
+      };
+
+      const res = await fetch(urlText, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        const t = await res.text().catch(() => "");
+        throw new Error(`Gagal kirim teks: ${res.status} ${t}`);
+      }
+
+      // Kalau ada foto, kirim setelah teks
+      if (photoFile) {
+        const urlPhoto = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`;
+        const formData = new FormData();
+        formData.append("chat_id", TELEGRAM_CHAT_ID);
+        formData.append("photo", photoFile);
+
+        const resPhoto = await fetch(urlPhoto, {
+          method: "POST",
+          body: formData
+        });
+        if (!resPhoto.ok) {
+          const t = await resPhoto.text().catch(() => "");
+          throw new Error(`Gagal kirim foto: ${resPhoto.status} ${t}`);
+        }
+      }
+    }
+
+    function setStatus(msg, type = "muted") {
+      statusEl.className = `status ${type}`;
+      statusEl.textContent = msg;
+    }
+
+    function setLoading(loading) {
+      sendBtn.disabled = loading;
+      sendBtn.textContent = loading ? "Mengirim..." : "Kirim Sekarang";
+    }
+
+    clearBtn.addEventListener("click", () => {
+      form.reset();
+      $("#isAnon").checked = true;
+      previewEl.innerHTML = "";
+      setStatus("Form berhasil dikosongkan.", "muted");
+    });
+
+    // Preview foto
+    photoInput.addEventListener("change", () => {
+      previewEl.innerHTML = "";
+      const file = photoInput.files[0];
+      if (file) {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        previewEl.appendChild(img);
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const now = Date.now();
+      if (now - lastSentAt < COOLDOWN_MS) {
+        const wait = Math.ceil((COOLDOWN_MS - (now - lastSentAt)) / 1000);
+        return setStatus(`Terlalu cepat. Coba lagi dalam ${wait} detik.`, "err");
+      }
+
+      const data = {
+        toName: $("#toName").value.trim(),
+        fromName: $("#fromName").value.trim(),
+        message: $("#message").value.trim(),
+        relationship: $("#relationship").value,
+        contact: $("#contact").value.trim(),
+        isAnon: $("#isAnon").checked,
+        allowReply: $("#allowReply").checked
+      };
+
+      if (!data.toName) return setStatus("Kolom 'Untuk' wajib diisi.", "err");
+      if (!data.message) return setStatus("Isi pesan tidak boleh kosong.", "err");
+
+      try {
+        setLoading(true);
+        setStatus("Mengirim pesan...", "muted");
+        const text = buildMessage(data);
+        const photoFile = photoInput.files[0];
+        await sendToTelegram(text, photoFile);
+        lastSentAt = Date.now();
+        setStatus("✅ Pesan terkirim! Semoga dibalas manis ya 💕", "ok");
+        form.reset();
+        $("#isAnon").checked = true;
+        previewEl.innerHTML = "";
+      } catch (err) {
+        console.error(err);
+        setStatus(err.message || "Terjadi kesalahan saat mengirim.", "err");
+      } finally {
+        setLoading(false);
+      }
+    });
+  </script>
+</body>
+</html>
